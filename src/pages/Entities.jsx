@@ -1,5 +1,6 @@
 import { RefreshCcw } from 'lucide-react'
 
+import { Badge } from '@/components/ui/badge'
 import {
   Card,
   CardContent,
@@ -15,27 +16,28 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table'
-import usePosts from '../hooks/usePosts'
+import useProducts from '../hooks/useProducts'
 
 function Entities() {
-  const { posts, loading, error } = usePosts()
+  const { products, loading, error } = useProducts()
 
   return (
     <section className="space-y-8">
       <div className="space-y-3">
         <p className="text-sm font-medium uppercase tracking-wider text-primary">
-          Dataset
+          Inventario
         </p>
-        <h1 className="text-4xl font-bold tracking-tight">Entidades</h1>
+        <h1 className="text-4xl font-bold tracking-tight">Entities</h1>
         <p className="max-w-3xl text-muted-foreground">
-          Tabla con los campos requeridos por la rúbrica: id, userId, title y body.
+          Tabla con productos reales y las propiedades requeridas por la rúbrica:
+          id, title, price, category e image.
         </p>
       </div>
 
       {loading && (
         <div className="flex items-center gap-2 rounded-lg border bg-card p-5 text-muted-foreground">
           <RefreshCcw className="h-4 w-4 animate-spin" aria-hidden="true" />
-          Cargando entidades...
+          Cargando productos...
         </div>
       )}
       {error && (
@@ -47,9 +49,9 @@ function Entities() {
       {!loading && !error && (
         <Card>
           <CardHeader>
-            <CardTitle>Publicaciones</CardTitle>
+            <CardTitle>Productos</CardTitle>
             <CardDescription>
-              {posts.length} registros cargados desde JSONPlaceholder.
+              {products.length} registros cargados desde FakeStore API.
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -57,19 +59,38 @@ function Entities() {
               <TableHeader>
                 <TableRow>
                   <TableHead className="w-20">ID</TableHead>
-                  <TableHead className="w-24">userId</TableHead>
+                  <TableHead className="w-24">Imagen</TableHead>
                   <TableHead>Título</TableHead>
-                  <TableHead>Contenido</TableHead>
+                  <TableHead>Precio</TableHead>
+                  <TableHead>Categoría</TableHead>
+                  <TableHead>Rating</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {posts.map((post) => (
-                  <TableRow key={post.id}>
-                    <TableCell className="font-medium">{post.id}</TableCell>
-                    <TableCell>{post.userId}</TableCell>
-                    <TableCell className="min-w-56 capitalize">{post.title}</TableCell>
-                    <TableCell className="min-w-80 text-muted-foreground">
-                      {post.body}
+                {products.map((product) => (
+                  <TableRow key={product.id}>
+                    <TableCell className="font-medium">{product.id}</TableCell>
+                    <TableCell>
+                      <div className="flex h-14 w-14 items-center justify-center rounded-md border bg-white p-2">
+                        <img
+                          src={product.image}
+                          alt={product.title}
+                          className="h-full w-full object-contain"
+                          loading="lazy"
+                        />
+                      </div>
+                    </TableCell>
+                    <TableCell className="min-w-72">{product.title}</TableCell>
+                    <TableCell className="font-semibold text-primary">
+                      ${product.price.toFixed(2)}
+                    </TableCell>
+                    <TableCell>
+                      <Badge className="capitalize" variant="secondary">
+                        {product.category}
+                      </Badge>
+                    </TableCell>
+                    <TableCell className="min-w-32 text-muted-foreground">
+                      {product.rating?.rate ?? 'N/A'} / {product.rating?.count ?? 0}
                     </TableCell>
                   </TableRow>
                 ))}
