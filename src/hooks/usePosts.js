@@ -20,11 +20,17 @@ function usePosts() {
         setPosts(response.data)
         setError(null)
       } catch (err) {
-        if (err.name !== 'CanceledError') {
-          setError('No se pudieron cargar los posts.')
+        if (!axios.isCancel(err)) {
+          setPosts([])
+          setError(
+            err.response?.data?.message ||
+              'No se pudieron cargar los posts. Intenta nuevamente.',
+          )
         }
       } finally {
-        setLoading(false)
+        if (!controller.signal.aborted) {
+          setLoading(false)
+        }
       }
     }
 
