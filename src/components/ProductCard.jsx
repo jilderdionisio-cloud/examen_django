@@ -12,12 +12,12 @@ import {
 
 function ProductCard({ product }) {
   return (
-    <Card className="flex h-full flex-col overflow-hidden transition-shadow hover:shadow-md">
-      <div className="flex h-56 items-center justify-center border-b bg-white p-6">
+    <Card className="group flex h-full flex-col overflow-hidden border-border/80 bg-card/95 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
+      <div className="flex h-60 items-center justify-center border-b bg-white p-6">
         <img
           src={product.image}
           alt={product.title}
-          className="h-full max-w-full object-contain"
+          className="h-full max-w-full object-contain transition-transform duration-300 group-hover:scale-105"
           loading="lazy"
         />
       </div>
@@ -26,7 +26,7 @@ function ProductCard({ product }) {
           <Badge className="capitalize" variant="secondary">
             {product.category}
           </Badge>
-          <span className="text-lg font-bold text-primary">
+          <span className="rounded-md bg-primary/10 px-2 py-1 text-lg font-bold text-primary">
             ${product.price.toFixed(2)}
           </span>
         </div>
@@ -43,7 +43,7 @@ function ProductCard({ product }) {
           {product.rating?.rate ?? 'N/A'} ({product.rating?.count ?? 0})
         </div>
         <Button size="sm" variant="outline">
-          Ver detalle
+          Ver producto
         </Button>
       </CardContent>
     </Card>

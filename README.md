@@ -51,6 +51,7 @@ src/
 ├── components/
 │   ├── ui/
 │   │   ├── button.jsx
+│   │   ├── badge.jsx
 │   │   ├── card.jsx
 │   │   ├── separator.jsx
 │   │   └── table.jsx

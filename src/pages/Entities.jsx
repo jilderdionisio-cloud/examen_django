@@ -1,4 +1,4 @@
-import { RefreshCcw } from 'lucide-react'
+import StatusMessage from '../components/StatusMessage'
 
 import { Badge } from '@/components/ui/badge'
 import {
@@ -29,35 +29,26 @@ function Entities() {
         </p>
         <h1 className="text-4xl font-bold tracking-tight">Entities</h1>
         <p className="max-w-3xl text-muted-foreground">
-          Tabla con productos reales y las propiedades requeridas por la rúbrica:
-          id, title, price, category e image.
+          Tabla profesional con productos reales y las propiedades requeridas por
+          la rúbrica: id, title, price, category e image.
         </p>
       </div>
 
-      {loading && (
-        <div className="flex items-center gap-2 rounded-lg border bg-card p-5 text-muted-foreground">
-          <RefreshCcw className="h-4 w-4 animate-spin" aria-hidden="true" />
-          Cargando productos...
-        </div>
-      )}
-      {error && (
-        <div className="rounded-lg border border-destructive/30 bg-destructive/10 p-5 text-sm text-destructive">
-          {error}
-        </div>
-      )}
+      {loading && <StatusMessage message="Cargando productos..." />}
+      {error && <StatusMessage message={error} type="error" />}
 
       {!loading && !error && (
-        <Card>
+        <Card className="overflow-hidden shadow-sm">
           <CardHeader>
-            <CardTitle>Productos</CardTitle>
+            <CardTitle>Inventario de productos</CardTitle>
             <CardDescription>
               {products.length} registros cargados desde FakeStore API.
             </CardDescription>
           </CardHeader>
-          <CardContent>
+          <CardContent className="p-0">
             <Table>
-              <TableHeader>
-                <TableRow>
+              <TableHeader className="bg-muted/70">
+                <TableRow className="hover:bg-muted/70">
                   <TableHead className="w-20">ID</TableHead>
                   <TableHead className="w-24">Imagen</TableHead>
                   <TableHead>Título</TableHead>
@@ -68,7 +59,7 @@ function Entities() {
               </TableHeader>
               <TableBody>
                 {products.map((product) => (
-                  <TableRow key={product.id}>
+                  <TableRow className="bg-card/60" key={product.id}>
                     <TableCell className="font-medium">{product.id}</TableCell>
                     <TableCell>
                       <div className="flex h-14 w-14 items-center justify-center rounded-md border bg-white p-2">
@@ -80,7 +71,12 @@ function Entities() {
                         />
                       </div>
                     </TableCell>
-                    <TableCell className="min-w-72">{product.title}</TableCell>
+                    <TableCell className="min-w-72">
+                      <div className="font-medium">{product.title}</div>
+                      <div className="line-clamp-2 max-w-xl text-xs text-muted-foreground">
+                        {product.description}
+                      </div>
+                    </TableCell>
                     <TableCell className="font-semibold text-primary">
                       ${product.price.toFixed(2)}
                     </TableCell>
