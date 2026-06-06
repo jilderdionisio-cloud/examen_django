@@ -2,18 +2,19 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import Navbar from './components/Navbar'
 import Home from './pages/Home'
 import Entities from './pages/Entities'
-import './App.css'
 
 function App() {
   return (
     <BrowserRouter>
-      <Navbar />
-      <main className="app-container">
+      <div className="min-h-screen">
+        <Navbar />
+        <main className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/entities" element={<Entities />} />
         </Routes>
-      </main>
+        </main>
+      </div>
     </BrowserRouter>
   )
 }
