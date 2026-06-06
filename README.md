@@ -1,10 +1,10 @@
-# JSONFeed React
+# FakeStore Catalog
 
-Aplicación SPA desarrollada con React y Vite para consumir publicaciones desde una API pública y mostrarlas en una interfaz moderna, reutilizable y lista para desplegar en Vercel.
+Aplicación SPA desarrollada con React y Vite para consumir productos reales desde FakeStore API y mostrarlos como un catálogo moderno de tienda online.
 
 ## API utilizada
 
-- Endpoint: https://jsonplaceholder.typicode.com/posts
+- Endpoint: https://fakestoreapi.com/products
 - Método: `GET`
 - Cliente HTTP: Axios
 
@@ -41,8 +41,8 @@ npm run build
 
 ## Rutas disponibles
 
-- `/`: página principal con hero y listado visual de publicaciones.
-- `/entities`: tabla con `id`, `userId`, `title` y `body`.
+- `/`: página principal con hero y listado visual de productos.
+- `/entities`: tabla con `id`, `title`, `price`, `category`, `image` y rating.
 
 ## Estructura del proyecto
 
@@ -55,9 +55,9 @@ src/
 │   │   ├── separator.jsx
 │   │   └── table.jsx
 │   ├── Navbar.jsx
-│   └── PostCard.jsx
+│   └── ProductCard.jsx
 ├── hooks/
-│   └── usePosts.js
+│   └── useProducts.js
 ├── lib/
 │   └── utils.js
 ├── pages/
@@ -70,11 +70,11 @@ src/
 
 ## Componentes principales
 
-- `Navbar.jsx`: navegación principal entre Home y Entidades usando React Router.
-- `PostCard.jsx`: tarjeta reutilizable para mostrar publicaciones.
-- `usePosts.js`: hook personalizado que consume la API con Axios y maneja loading, error y datos.
-- `Home.jsx`: hero del proyecto y listado visual de posts.
-- `Entities.jsx`: tabla con las publicaciones y campos requeridos por la rúbrica.
+- `Navbar.jsx`: navegación principal entre Catálogo y Entidades usando React Router.
+- `ProductCard.jsx`: tarjeta reutilizable para mostrar productos con imagen, precio, categoría y rating.
+- `useProducts.js`: hook personalizado que consume FakeStore API con Axios y maneja loading, error y datos.
+- `Home.jsx`: hero del proyecto y listado visual de productos.
+- `Entities.jsx`: tabla con los productos y campos requeridos por la rúbrica.
 
 ## Deploy
 
