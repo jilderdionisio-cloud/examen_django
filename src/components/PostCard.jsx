@@ -1,10 +1,24 @@
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card'
+
 function PostCard({ post }) {
   return (
-    <article className="post-card">
-      <span className="post-card__meta">Usuario {post.userId}</span>
-      <h2>{post.title}</h2>
-      <p>{post.body}</p>
-    </article>
+    <Card className="h-full transition-shadow hover:shadow-md">
+      <CardHeader>
+        <CardDescription>
+          Post #{post.id} · Usuario {post.userId}
+        </CardDescription>
+        <CardTitle className="text-xl capitalize leading-snug">{post.title}</CardTitle>
+      </CardHeader>
+      <CardContent>
+        <p className="text-sm leading-6 text-muted-foreground">{post.body}</p>
+      </CardContent>
+    </Card>
   )
 }
 
